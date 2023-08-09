@@ -47,3 +47,6 @@ Check the antenna layout:
 ```
 plotants(vis='ao125_c_ugc8508.ms')
 ```
+![Antenna layout](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/antenna_layout.jpg)
+
+You can see this project was observed in the VLA -> JVLA transition based on the antenna naming scheme; those with an "E" had been upgraded and those with a "V" were classic.
