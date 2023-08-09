@@ -30,3 +30,9 @@ keepblanks    = False                   # Fill scans with blank (empty) source
 evlabands     = False                   # Use updated eVLA frequencies and
                                         # bandwidths for bands and wavelengths
 ```
+
+Run everything with the defaults, specifying the archive dataset (full path) and the output ms:
+```
+importvla(archivefiles='AO215/observation.54540.1933681/AO215_1_54540.19337_54540.44233.exp',v
+     ...: is='ao125_c_ugc8508.ms') 
+```
