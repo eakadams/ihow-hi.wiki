@@ -33,6 +33,17 @@ evlabands     = False                   # Use updated eVLA frequencies and
 
 Run everything with the defaults, specifying the archive dataset (full path) and the output ms:
 ```
-importvla(archivefiles='AO215/observation.54540.1933681/AO215_1_54540.19337_54540.44233.exp',v
-     ...: is='ao125_c_ugc8508.ms') 
+importvla(archivefiles='AO215/observation.54540.1933681/AO215_1_54540.19337_54540.44233.exp',vis='ao125_c_ugc8508.ms') 
+```
+
+Note there are errors about leap second tables. Leap second accuracy is not needed for the resolutions we are working at, but it is possible to update these tables.
+
+Check the content of the dataset with `listobs`:
+```
+listobs(vis='ao125_c_ugc8508.ms')
+```
+
+Check the antenna layout:
+```
+plotants(vis='ao125_c_ugc8508.ms')
 ```
