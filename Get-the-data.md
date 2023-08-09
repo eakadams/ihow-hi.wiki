@@ -5,3 +5,28 @@ To retrieve the raw data, go to the NRAO archive: [https://data.nrao.edu](https:
 After you search, you should see a result with the title "VLA and HST: Star Formation History and ISM Feedback in Nearby Galaxies"; this is the VLA ANGST program. Expand that result by clicking the "+" icon. Select the available dataset for download, and then click the download button. Make sure to click the box to "Return results as a tar file". This is good habit as it makes retrieval much easier for newer VLA data in MS format, but note that this dataset is classic VLA. Follow the instructions in the NRAO emails for downloading the data once it is prepared. Generally, using the `wget` command is the most robust and recommended.
 
 ## Load data into CASA
+As this is classic VLA data, we will need to use the task `importvla`. Check the parameters of this task:
+```
+CASA <5>: inp importvla                                                         
+# importvla -- Import VLA archive file(s) to a measurement set
+archivefiles  = []                      # Name of input VLA archive file(s)
+vis           = ''                      # Name of output visibility file
+bandname      = ''                      # VLA frequency band name:''=>obtain all
+                                        # bands in the archive file
+frequencytol  = '150000.0Hz'            # Frequency shift to define a unique
+                                        # spectra window (Hz)
+project       = ''                      # Project name: '' => all projects in
+                                        # files
+starttime     = ''                      # Start time to search for data
+stoptime      = ''                      # End time to search for data
+applytsys     = True                    # Apply nominal sensitivity scaling to
+                                        # data and weights
+autocorr      = False                   # Import autocorrelations to MS, if set
+                                        # to True
+antnamescheme = 'new'                   # 'old' or 'new'; 'VA04' or '04' for VLA
+                                        # ant 4
+keepblanks    = False                   # Fill scans with blank (empty) source
+                                        # names (e.g. tipping scans)
+evlabands     = False                   # Use updated eVLA frequencies and
+                                        # bandwidths for bands and wavelengths
+```
