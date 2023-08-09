@@ -42,6 +42,14 @@ Check the content of the dataset with `listobs`:
 ```
 listobs(vis='ao125_c_ugc8508.ms')
 ```
+Note there are four fields observed:
+* 'field_0': '1331+305'
+* 'field_1': '1400+621'
+* 'field_2': 'UGC8508'
+* 'field_3': 'DDO183'
+
+1331+305 is 3C286, one of the primary flux calibrators. 1400+621 is a phase calibrator, and there are two targets: UGC8508 and DDO183
+
 
 Check the antenna layout:
 ```
