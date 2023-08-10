@@ -62,16 +62,17 @@ polyephem_tabtimestep    = 0.0                     # Timestep (days) for the tab
                                                    # <= 0 disables tabulation.
 ```
 
-Follow the CASA guides tutorial to know which default parameters need to be changed. This is also in the [task documentation](https://casadocs.readthedocs.io/en/v6.5.1/api/tt/casatasks.data.importasdm.html).
+Follow the CASA guides tutorial to know which default parameters need to be changed. This is also in the [task documentation](https://casadocs.readthedocs.io/en/v6.5.1/api/tt/casatasks.data.importasdm.html). Note the documentation points out we will still have to do some flagging (shadowing and zero clipping) even though we are applying online flags.
 ```
-importasdm(asdm='TDEM0025.sb34039638.eb34043648.57965.965492013886',vis='TDEM0025.ms',ocorr_mode='co',savecmds=True,outfile='TDEM0025_onlineflags.txt',applyflags=True)
+importasdm(asdm='TDEM0025/observation.57965.96557349537/TDEM0025.sb34039638.eb34043648.57965.965492013886',
+           vis='TDEM0025.ms',ocorr_mode='co',savecmds=True,outfile='TDEM0025_onlineflags.txt',applyflags=True)
 ```
 
 Note there are errors about leap second tables. Leap second accuracy is not needed for the resolutions we are working at, but it is possible to update these tables.
 
 Check the content of the dataset with `listobs`:
 ```
-listobs(vis='ao125_c_ugc8508.ms')
+listobs(vis='TDEM0025.ms')
 ```
 ![Listobs output](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/listobs.jpg)
 Note there are four fields observed: 1331+305 is 3C286, one of the primary flux calibrators. 1400+621 is a phase calibrator, and there are two targets: UGC8508 and DDO183. Also, the spectral window setup is complicated. This is the transition period up the VLA upgrade when the correlator had expanded frequency coverage but only in discrete chunks. 
