@@ -138,3 +138,10 @@ Amplitude vs phases for the primary calibrator, plotting corrected data. Values 
 
 ![Amp phase scatter plot for phase cal](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/phase_cal_amp_phase.jpg)
 Amplitude vs phases for the secondary calibrator, plotting corrected data. Values cluster as expected around zero phase and the flux of the calibrator.
+
+## Split out source data
+
+At this point, calibration is done, so can split out just the source and apply solutions to make life easier.
+```
+split(vis='ao215_54681.ms',outputvis='sexb.ms',datacolumn='corrected')
+```
