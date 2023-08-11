@@ -8,15 +8,8 @@ While this tutorial focuses on VLA HI data, MeerKAT follows the same principle, 
 
 The steps of calibration and imaging are:
 * Get the data
-* Initial data inspection and flagging
-* Setup the model for the flux calibrator
-* Delay calibration
-* Bandpass calibration
-* Gain calibration
-* Set the flux scale
-* Apply the solutions
-* Inspect corrected data
-* Split data
+* Data inspection and flagging
+* Cross calibration
 --------------------------
 * Continuum subtraction
 * ......
