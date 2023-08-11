@@ -141,7 +141,7 @@ Amplitude vs phases for the secondary calibrator, plotting corrected data. Value
 
 ## Split out source data
 
-At this point, calibration is done, so can split out just the source and apply solutions to make life easier.
+At this point, calibration is done, so can split out just the source and apply solutions to make life easier. Keep only the channels with good bandpass response for which gain calibration was done.
 ```
-split(vis='ao215_54681.ms',outputvis='sexb.ms',datacolumn='corrected')
+split(vis='ao215_54681.ms',outputvis='sexb.ms',datacolumn='corrected',spw='0:20~225')
 ```
