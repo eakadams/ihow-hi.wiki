@@ -1,6 +1,6 @@
 This wiki collects and explains the HI tutorials of the I-HOW workshop. 
 
-The test dataset used throughout this tutorial is the same used in the [CASA guides VLA HI tutorial](https://casaguides.nrao.edu/index.php/HI_21cm_(1.4_GHz)_spectral_line_data_reduction:_LEDA_44055-CASA6.5.2). Thus, that tutorial can be used to supplement the information here.
+The test dataset used throughout this tutorial is the D-configuration data of Sextans B from the [VLA ANGST sample](https://iopscience.iop.org/article/10.1088/0004-6256/144/4/123/pdf). VLA ANGST was a project to observe the HI content of all star-forming galaxies within 4 Mpc, where these galaxies were all also observed with HST as part of the ANGST legacy program. You can find more information on VLA ANGST on their [NRAO science website](https://science.nrao.edu/science/surveys/vla-angst/copy_of_the-little-things-survey).
 
 We will use CASA for this, and the [CASA VLA Guides](https://casaguides.nrao.edu/index.php?title=Karl_G._Jansky_VLA_Tutorials) are a useful resource, in addition to the [CASA Docs](https://casadocs.readthedocs.io/en/stable/).
 
