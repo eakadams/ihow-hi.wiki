@@ -30,4 +30,23 @@ You can use the spectral profiler to help identify channels, drawing a box appro
 ![Spectral profile for dirty cube](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/spectral_profile.png)
 The galaxy is approximately in channels ~85-150.
 
+## Do the continuum subtraction
 
+When doing the continuum subtraction, you want to avoid including channels that have line, as then you will oversubtract the data since the line emission will add flux in the channels were it is present, and this will impact your ability to properly recover the line flux. There are two general approaches to continuum subtraction: fitting and removing in the uv- or image- plane. In this case, we will subtract in the uv plane. A general approach is to do the subtraction first in the uv-plane and then a secondary subtraction in the image plane, if necessary, for residual continuum. This is generally only necessary when working with very high dynamic range data or when there is an extremely strong continuum source.
+
+The general approach, in either the uv or image plane, is to fit polynomials and subtract those out. Generally, a polynomial of order 1 or less should be used; using higher order polynomials shoudl only be used when there is justification (e.g., a bright continuum source with spectral curvature).
+
+```
+uvcontsub(vis='sexb.ms',fitspw='0:0~85;150~205', fitorder=0)
+```
+
+This creates a new dataset, `sexb.ms.contsub`. Image this dataset to see how the continuum subtraction went:
+
+```
+tclean(vis='sexb.ms.contsub',imsize=300,cell='12arcsec',specmode='cube',niter=0,restfreq='1420.405752MHz',imagename='dirty_contsub')
+```
+
+We can look at the new dirty cube and see the continuum sources have been subtracted; this has also improved the background noise/structure:
+![Empty channel from continuum subtracted dirty cube](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/dirty_empty_chan_contsub.jpg)
+
+We will assume the continuum subtraction is complete for now and carry on. If there is evidence that the continuum subtraction has not fully worked, one could try a higher order polynomial now, or later try a secondary image plane subtraction
