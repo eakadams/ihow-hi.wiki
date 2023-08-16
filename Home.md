@@ -12,6 +12,7 @@ The steps of calibration and imaging are:
 * Cross calibration
 --------------------------
 * Continuum subtraction
-* ......
+* Masking and cleaning
+* Moment map creation
 
 Note that the HI tutorials in the I-HOW workshop focus on the continuum subtraction and later steps. The previous steps are recorded for informational purposes but are also covered in the continuum tutorial.
