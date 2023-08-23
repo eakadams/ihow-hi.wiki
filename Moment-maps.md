@@ -59,3 +59,12 @@ Explore the moment maps in the viewer. Can you see the impact of adding the mome
 
 The moment one and two maps:
 ![Moment one and two maps](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/mom1_mom2.jpg)
+
+## Write moment maps to fits
+By writing your maps to fits, you can then use them in other programs. For example, you can load into astropy and plot HI contours on an optical image. Or you can make more tailored publication quality images by using python.
+```
+exportfits(imagename='nhi_cleanmask.im',fitsimage='sexb_nhi.fits',velocity=True,optical=True,dropdeg=True)
+exportfits(imagename='mom1_nhimask.im',fitsimage='sexb_mom1.fits',velocity=True,optical=True,dropdeg=True)
+exportfits(imagename='mom2_nhimask.im',fitsimage='sexb_mom2.fits',velocity=True,optical=True,dropdeg=True)
+```
+Note that specifying `dropdeg=True` is very helpful as it makes sure you have a 2D image rather than 3- or 4-D, even though the Stokes and frequency axes are empty, which can cause problems when using tools designed around 2D optical images (e.g., astropy)
