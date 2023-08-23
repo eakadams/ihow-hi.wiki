@@ -6,13 +6,14 @@ We will use CASA for this, and the [CASA VLA Guides](https://casaguides.nrao.edu
 
 While this tutorial focuses on VLA HI data, MeerKAT follows the same principle, but with more baselines, and hence much larger datasizes.
 
-The steps of calibration and imaging are:
-* Get the data
-* Data inspection and flagging
-* Cross calibration
---------------------------
-* Continuum subtraction
-* Masking and cleaning
-* Moment map creation
+The first steps of data retrieval, flagging and calibration are skipped during the HI portion of the workshop as they were covered earlier:
+* [Get the data](https://github.com/eakadams/ihow-hi/wiki/Get-the-data)
+* [Data inspection and flagging](https://github.com/eakadams/ihow-hi/wiki/Initial-data-inspection-and-flagging)
+* [Cross calibration](https://github.com/eakadams/ihow-hi/wiki/Cross%E2%80%90calibration)
 
-Note that the HI tutorials in the I-HOW workshop focus on the continuum subtraction and later steps. The previous steps are recorded for informational purposes but are also covered in the continuum tutorial.
+The steps that we will focus on during the workshop are:
+* [Continuum subtraction](https://github.com/eakadams/ihow-hi/wiki/Continuum-subtraction)
+* [Masking and cleaning](https://github.com/eakadams/ihow-hi/wiki/Masking-and-cleaning)
+* [Moment map creation](https://github.com/eakadams/ihow-hi/wiki/Moment-maps)
+
+You can find the data and other relevant files for the workshop at .... (Need to do this - put in surffilesender and get a link, note there will be an expiry date.)
