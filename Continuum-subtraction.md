@@ -6,6 +6,8 @@ You can find the tutorial data [here](https://drive.google.com/drive/folders/1fR
 tar -xvf sexb.ms.tar
 ```
 
+Note that this happens on the command line, outside of CASA. After this, all commands are CASA commands and thus you should have launched CASA.
+
 ## Make a first dirty image
 
 It's useful to invert the dataset to make a first dirty cube to check the data quality and see where the source is.
