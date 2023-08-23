@@ -16,4 +16,4 @@ The steps that we will focus on during the workshop are:
 * [Masking and cleaning](https://github.com/eakadams/ihow-hi/wiki/Masking-and-cleaning)
 * [Moment map creation](https://github.com/eakadams/ihow-hi/wiki/Moment-maps)
 
-You can find the data and other relevant files for the workshop at .... (Need to do this - put in surffilesender and get a link, note there will be an expiry date.)
+You can find the data and other relevant files for the workshop at [this link](https://drive.google.com/drive/folders/1fRpLXBZkexacbAjyFys6Kkz-WzVI1qps?usp=sharing)
