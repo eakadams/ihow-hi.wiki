@@ -1,5 +1,11 @@
 This part of the tutorial starts with a calibrated dataset of just the source: `sexb.ms`, and is the focus for the I-HOW workshop as the earlier steps are also part of the continuum imaging tutorial (cross-calibration is in common between line and continuum imaging).
 
+## Get the tutorial data
+You can find the tutorial data [here](https://drive.google.com/drive/folders/1fRpLXBZkexacbAjyFys6Kkz-WzVI1qps?usp=sharing). Download the `sexb.ms.tar` which is the calibrated data of the source only (split out from the calibrators, only kept good channels). The `ms` (measurement set) structure is that of a directory so the data was tarred to make it easier to up/download. Untar it via:
+```
+tar -xvf sexb.ms.tar
+```
+
 ## Make a first dirty image
 
 It's useful to invert the dataset to make a first dirty cube to check the data quality and see where the source is.
