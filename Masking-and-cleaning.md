@@ -111,6 +111,10 @@ Clip to get the mask, but this also includes noise:
 immath(imagename='smooth_clean4.image',mode='evalexpr',expr='iif(IM0>0.0294,1,0)',outfile='tmp_mask5.im')
 ```
 
+Now we need to select only the real emisison. Below is a tested example of how to do this in casa 4.5.1, with further options described in a section below. If there is not time to edit the cleanmask yourself, you may also use the cleanmask in the tutorial drive with the following commands:
+```
+```
+
 Now open up a tool to interactively select regions of real emission. Unfortunately, the `drawmask` tool (e.g., https://casaguides.nrao.edu/index.php/Masking_images_for_analysis) doesn't seem to be working. We will use an interactive clean as a work-around to this, but generally I find it better to separate the mask creation from cleaning for ease of tracking things. I also find it easier to select regions with emission (the drawmask approach), rather than deleting spurious regions, which is what we will do here.
 ```
 tclean(vis='sexb.ms.contsub',imsize=300,cell='10arcsec',specmode='cube',restfreq='1420.405752MHz',imagename='clean',
@@ -132,6 +136,18 @@ The last channel with emission is 147; then evertyhing needs to be erased after 
 Once you have paged through all the channels, play through a couple of times to make sure you have erased all parts of the mask that you should and that only real emission parts are left (but note that an uncleaned full-res image is dispalyed, so the mask and image don't always match up)
 
 Once you're happy, press the blue arrow to continue the cleaning uninterrupted, using the mask you have created/edited.
+
+## Write data products to fits
+It is useful to write out our key data products to fits files, the "flexible image transport system", which is standard image format used in astronomy and thus allows the data to be used in other programs. The saved fits files are also available as part of the tutorial data and thus can be used to progress:
+```
+exportfits(imagename='clean.image',fitsimage='sexb_cube.fits',velocity=True,optical=True)
+```
+Note that I generally write a cube out using velocity, as that is more physical and make analysis easier. I also tend to optical velocity, as that enables the best comparison to multiwavelength data, but that if you have high velocity resolution or large bandwidths, the non-linearity in the conversion from frequency to optical velocity is important.
+
+```
+exportfits(imagename='clean.mask',fitsimage='clean_mask.fits')
+```
+In this case, writing out the cleanmask, I left it in frequency as I mostly creating this mask as a record so that I can use it again in CASA or the tutorial, without having to redo the interactive masking.
 
 ## What I would like
 
