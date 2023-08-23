@@ -12,20 +12,23 @@ Note that this happens on the command line, outside of CASA. After this, all com
 
 It's useful to invert the dataset to make a first dirty cube to check the data quality and see where the source is.
 
-In contrast to continuum imaging, we will use `specmode=cube` in the CASA `tclean` task. This provides optional new inputs setting the parameters of the cube. For now, we will use defaults, which is imaging each channel, but it is possible to regrid data spectrally when imaging.
+In contrast to continuum imaging, we will use `specmode=cube` in the CASA `tclean` task. This provides optional new inputs setting the parameters of the cube. For now, we will use defaults, which is imaging each channel, but it is possible to regrid data spectrally when imaging. We will specify the velocity frame as barycentric and helio/barycentric are the common frames for extragalactic work.
 
 Set `niter` to zero as we are making a dirty image to start.
 
 ```
-tclean(vis='sexb.ms',imsize=300,cell='12arcsec',specmode='cube',niter=0,restfreq='1420.405752MHz',imagename='dirty')
+tclean(vis='sexb.ms',imsize=300,cell='12arcsec',specmode='cube',niter=0,restfreq='1420.405752MHz',imagename='dirty',outframe='bary')
 ```
 
-Display the cube in `imview` and play through the channels. What do you notice?
+Note that you may get errors about leap seconds being out of date. This accuracy is not necessary when imaging HI and thus can be ignored.
+
+Display the cube in `imview` (or carta, if you prefer) and play through the channels. What do you notice?
 
 There is some structure in the noise. This can indicate that there is more flagging which needs to be done, but for now we will ignore it. It is also possible this is dirty beam response from unsubtracted continuum sources. The structure is also typical for natural weighting; we will change the weighting later.
 
 You should be able to see at least one continuum source that shows up in individual channels, as in the channel below:
 ![Empty channel from dirty cube](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/dirty_empty_chan.jpg)
+
 Note that it can be easier to see the continuum source by playing the movie as it stays in one place while the noise changes.
 What are the approximate coordinates of the continuum source?
 
@@ -36,6 +39,7 @@ Can you identify the channels that have source emission? Take the time to do tha
 
 You can use the spectral profiler to help identify channels, drawing a box approximately around the source:
 ![Spectral profile for dirty cube](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/spectral_profile.png)
+
 The galaxy is approximately in channels ~85-150.
 
 ## Do the continuum subtraction
@@ -51,10 +55,11 @@ uvcontsub(vis='sexb.ms',fitspw='0:0~85;150~205', fitorder=0)
 This creates a new dataset, `sexb.ms.contsub`. Image this dataset to see how the continuum subtraction went:
 
 ```
-tclean(vis='sexb.ms.contsub',imsize=300,cell='12arcsec',specmode='cube',niter=0,restfreq='1420.405752MHz',imagename='dirty_contsub')
+tclean(vis='sexb.ms.contsub',imsize=300,cell='12arcsec',specmode='cube',niter=0,restfreq='1420.405752MHz',imagename='dirty_contsub',outframe='bary')
 ```
 
 We can look at the new dirty cube and see the continuum sources have been subtracted; this has also improved the background noise/structure:
+
 ![Empty channel from continuum subtracted dirty cube](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/dirty_empty_chan_contsub.jpg)
 
-We will assume the continuum subtraction is complete for now and carry on. If there is evidence that the continuum subtraction has not fully worked, one could try a higher order polynomial now, or later try a secondary image plane subtraction
+We will assume the continuum subtraction is complete for now and carry on. If there is evidence that the continuum subtraction has not fully worked, one could try a higher order polynomial now, or later try a secondary image plane subtraction.
