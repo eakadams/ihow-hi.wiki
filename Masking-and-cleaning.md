@@ -5,14 +5,14 @@ Another important note is that with a bright source, like we have here, we initi
 
 ## First mask
 
-As we start with building the mask and final cleaned cube, we want to first start with a dirty cube with our final imaging specifications. Choosing the weighting that will be used for creating final data products depends on the science case. The default is `natural` weighting which nominally has the best sensitivity but generally has the worst PSF, impacting image fidelity. We will use a Briggs weighting with robust=0.2. This is generally a reasonable compromise between the extremes of uniform and natural weighting.
+As we start with building the mask and final cleaned cube, we want to first start with a dirty cube with our final imaging specifications. Choosing the weighting that will be used for creating final data products depends on the science case. The default is `natural` weighting which nominally has the best sensitivity but the worst spatial resolution. In addition, the PSF has strong lobes, meaning there is a large difference between the clean and dirty beams, which is best avoided.  We will use a Briggs weighting with robust=0.2. This is generally a reasonable compromise between the extremes of uniform and natural weighting.
 
 ```
 tclean(vis='sexb.ms.contsub',imsize=300,cell='10arcsec',specmode='cube',niter=0,restfreq='1420.405752MHz',imagename='dirty_rob',
-weighting='briggs',robust=0.2)
+weighting='briggs',robust=0.2,outframe='bary')
 ```
 
-To build the first stage mask, find a clip that contains only real emission. Do this by plotting contours in the CASA viewer. What level do you find that contains only real emission?
+To build the first stage mask, find a clip that contains only real emission, and not sidelobes. Do this by plotting contours in the CASA viewer. What level do you find that contains only real emission?
 
 A clip of 0.075 will only include real emission (located at the center of image, not in the sidelobes on the side). There will also be channels that are not yet cleaned with this clip, but we will get to them. Create a mask with this clip:
 ```
