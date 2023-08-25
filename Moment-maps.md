@@ -4,22 +4,25 @@ After creating a clean cube, the next step is to create moments based on the cub
 
 The first map we will make is the moment zero map. This is a total intensity image of the HI. Here we will make the moment zero map two different ways so that you can see the impact of masking on the moment map.
 
-First, create a moment zero map from the cube, over the channels with signal (previously identified as channels 87~147) without any additional masking:
+First, create a moment zero map from the cube, over the channels with signal (previously identified as channels 7~66) without any additional masking:
 ```
-immoments(imagename='clean.image',moments=[0],chans='87~147',outfile='mom0_nomask.im')
+immoments(imagename='sexb_cube.image',moments=[0],chans='7~66',outfile='mom0_nomask.im')
 ```
 
-Note that there will be warnings as this runs; the beam size varies slightly from channel to channel so the task convolves to a common beam and warns about that.
+Note that there will be warnings as this runs; the beam size varies slightly from channel to channel so the task convolves to a common beam and warns about that because the differences are small, requiring a small kernel for convolving.
 
-Also create a moment zero map masking with the clean mask:
+Also create a moment zero map masking with the clean mask. In this case, because we are using a mask, we don't have to worry about the channel range selection:
 ```
-immoments(imagename='clean.image',moments=[0],mask='clean.mask',outfile='mom0_cleanmask.im')
+immoments(imagename='sexb_cube.image',moments=[0],mask='sexb_cube.mask',outfile='mom0_cleanmask.im')
 ```
 
 Examine these images in the viewer. What do you notice that is similar or different between them? Below is a side-by-side display of the two moment zero maps:
 ![Moment zero map comparison](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/mom0_maps.jpg)
+Note that you can fix the intensity display in CASA to be global, which is a nice way to compare.
 
-Depending on your science goals and your source, you may want to apply different types of masking to create your moment zero map.
+Depending on your science goals and your source, you may want to apply different types of masking to create your moment zero map. For example, when looking for low surface brightness emission, not masking is often the best way to pull that emission out. But when studying bright emission, masking can help increase your S/N. And by restricting to cleaned regions, you can also be sure that all your emission is in the same beam units.
+
+In addition, it could be that you want to create a mask that is more specific than the clean mask, e.g., places more stringent limits. You generally don't want to use a mask that is more generous than your clean mask because then you have uncleaned emission included.
 
 ### Converting to column density
 
@@ -30,29 +33,29 @@ First, you will need to know the beamsize, so find that for the moment zero map.
 ```
 imhead(imagename='mom0_cleanmask.im')
 ```
-The restoring beam is 46.14"x43.62".
+The restoring beam is 45.90"x43.05".
 
 Now we can do the conversion to column density:
 ```
-immath(imagename='mom0_cleanmask.im',mode='evalexpr',expr='IM0*606*1.823e21/(46.14*43.62)',outfile='nhi_cleanmask.im')
+immath(imagename='mom0_cleanmask.im',mode='evalexpr',expr='IM0*606*1.823e21/(45.90*43.05)',outfile='nhi_cleanmask.im')
 ```
 
 The image below shows the NHI map with contours overlaid at [1, 2, 4, 8, 12]x10^20 atoms cm^-2:
 ![Column density map](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/nhi.jpg)
 
 ## Moment 1 and 2 maps
-After the total intensity map, the moment one and moment two maps are then the most useful. The moment one map is the intensity weighted by the velocity, and thus represents the velocity field of the galaxy (e.g., shows the recessional velocity for each pixel). The second moment map is weighted by the velocity squared and represents the dispersion of the gas, if there is a single spectral component. (If there are two or more spectral components, than the second moment is impacted by this.) These moments are made analagously to the first moment, simply specifying a different order. However, these moments are much more sensitive to noise and thus it is advisable to clip them at a higher level. A good practice is to use the moment zero map as a mask - pick a threshold/significance level of that moment zero map and use it to the mask the higher order moments. In this case, we will use 2x10^20, which is ~4-sigma (based on noise in the unmasked moment zero map - an advantage of that map).
+After the total intensity map, the moment one and moment two maps are then the most useful. The moment one map is the intensity weighted by the velocity, and thus represents the velocity field of the galaxy (e.g., shows the recessional velocity for each pixel). The second moment map is weighted by the velocity squared and represents the dispersion of the gas, if there is a single spectral component. (If there are two or more spectral components, than the second moment is impacted by this.) These moments are made analagously to the first moment, simply specifying a different order. However, these moments are much more sensitive to noise and thus it is advisable to clip them at a higher level. A good practice is to use the moment zero map as a mask - pick a threshold/significance level of that moment zero map and use it to the mask the higher order moments. In this case, we will use 1.8x10^20, which is ~4-sigma (based on noise in the unmasked moment zero map - an advantage of that map).
 
 First, get the moment one and two maps, applying the clean mask. While we could do this in one call, specifying more than one moment order, than CASA appiles some automatic naming. Instead, we will run separate calls.
 ```
-immoments(imagename='clean.image',moments=[1],mask='clean.mask',outfile='mom1_cleanmask.im')
-immoments(imagename='clean.image',moments=[2],mask='clean.mask',outfile='mom2_cleanmask.im')
+immoments(imagename='sexb_cube.image',moments=[1],mask='sexb_cube.mask',outfile='mom1_cleanmask.im')
+immoments(imagename='sexb_cube.image',moments=[2],mask='sexb_cube.mask',outfile='mom2_cleanmask.im')
 ```
 
 Then mask the moment one and two based on the N_HI map:
 ```
-immath(imagename='mom1_cleanmask.im',mode='evalexpr',expr='IM0',mask='nhi_cleanmask.im>=2e20',outfile='mom1_nhimask.im')
-immath(imagename='mom2_cleanmask.im',mode='evalexpr',expr='IM0',mask='nhi_cleanmask.im>=2e20',outfile='mom2_nhimask.im')
+immath(imagename='mom1_cleanmask.im',mode='evalexpr',expr='IM0',mask='nhi_cleanmask.im>=1.8e20',outfile='mom1_nhimask.im')
+immath(imagename='mom2_cleanmask.im',mode='evalexpr',expr='IM0',mask='nhi_cleanmask.im>=1.8e20',outfile='mom2_nhimask.im')
 ```
 
 Explore the moment maps in the viewer. Can you see the impact of adding the moment zero based clipping?
@@ -67,4 +70,4 @@ exportfits(imagename='nhi_cleanmask.im',fitsimage='sexb_nhi.fits',velocity=True,
 exportfits(imagename='mom1_nhimask.im',fitsimage='sexb_mom1.fits',velocity=True,optical=True,dropdeg=True)
 exportfits(imagename='mom2_nhimask.im',fitsimage='sexb_mom2.fits',velocity=True,optical=True,dropdeg=True)
 ```
-Note that specifying `dropdeg=True` is very helpful as it makes sure you have a 2D image rather than 3- or 4-D, even though the Stokes and frequency axes are empty, which can cause problems when using tools designed around 2D optical images (e.g., astropy)
+Note that specifying `dropdeg=True` is very helpful as it makes sure you have a 2D image rather than 3- or 4-D, even though the Stokes and frequency axes are empty, which can cause problems when using tools designed around 2D optical images (e.g., astropy). In this case, we also specify `optical=True` since we don't have a velocity axis anymore and want to generally try and ensure the best comparison to multi-wavelength, which is generally optical/wavelength-based.
