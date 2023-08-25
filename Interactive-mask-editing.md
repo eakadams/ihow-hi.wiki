@@ -32,6 +32,23 @@ You may also note that as you work through the cube that there are many channels
 ## im.drawmask
 This is the approach the instructor used in the past, and it worked in older versions of CASA. This tool is no longer supported, so will not work in the future. 
 
+These are notes from previous reductions where I have used this approach:
+```
+im.open()
+#Ignore the error message - doesn't matter.
+im.drawmask(image='tmp_mask5.im',mask='selected_mask5.im')
+#select emission and then exit by clicking blue arrow
+#Do this after done
+im.done()
+```
+
+Combine the two masks
+```
+immath(imagename=['tmp_mask5.im','selected_mask5.im'],mode='evalexpr',expr='iif(IM0>0.5 && IM1>0.5,1,0)',outfile='final_clean_mask.im')
+```
+
+Note a possible advantage is that in this approach you select emission to keep in your mask (highlight the clipped regions you want to keep). So that can be less selection.
+
 ## deconvolve task
 
 The deconvolve was added in CASA 6.5.2, so you should use CASA 6.5.2 or higher (current version is CASA 6.5.6).
@@ -43,4 +60,4 @@ This opens the interactive viewer, and you can draw the mask. If you don't want 
 
 ## Automasking
 
-CASA also now offers algorithms to help build a mask. Link to docs
+CASA also now offers algorithms to help build a mask. You can find more information about masking in CASA [in the docs](https://casadocs.readthedocs.io/en/stable/notebooks/synthesis_imaging.html#Masks-for-Deconvolution).
