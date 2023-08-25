@@ -109,6 +109,7 @@ First, make sure you have retrieved the cleanmask from the [tutorial data](https
 Outside of CASA, untar the file:
 ```
 tar -xvf sexb_mask.image.tar
+```
 
 Back within CASA, clean the image, using this mask.
 ```
