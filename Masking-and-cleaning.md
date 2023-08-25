@@ -80,7 +80,7 @@ weighting='briggs',robust=0.2,niter=100000,outframe='bary',spw='0:80~155',thresh
 
 ## Final mask
 
-Now as we build to the final mask, we want to implement a quantitative approach. One way is to clip at a given multiple of the noise and then manually select emission that is part of the source (as any reasonable clip will also include some noise). We will again do this on a smoothed image, as it allows us to identify/include emission at the edge of the galaxy.
+We could continue these iterations, slowly growing our mask. In the interest of time, we will skip to the final step, which is to implement a quantitative clip at a given multiple of the noise and then manually select emission that is part of the source (as any reasonable clip will also include some noise). We will again do this on a smoothed image, as it allows us to identify/include emission at the edge of the galaxy.
 
 Smooth the last cleaned image:
 ```
@@ -94,68 +94,53 @@ imstat(imagename='smooth_clean3.image',chans='1~6;68~75')
 
 The noise is 8.3mJy/beam. Plot the 3 and 4 sigma contours and explore the cube. Note that they're generally pretty similar but the 3-sigma sometimes extends to noise, so we will clip at 4sigma, 33.2 mJy/bm. Also identify the channels that have emission as 7~66.
 
-Clip to get the mask, but this also includes noise, where we dont' want to clean:
+Clip to get the mask, but this also includes noise, where we don't want to clean:
 ```
 immath(imagename='smooth_clean3.image',mode='evalexpr',expr='iif(IM0>0.0332,1,0)',outfile='tmp_mask4.im')
 ```
 
-Now we need to select only the real emisison. Below is a tested example of how to do this in casa 4.5.1, using the interactive mode of clean, with further options described in a section below. If there is not time to edit the cleanmask yourself, you may also use the cleanmask in the tutorial drive with the following commands (note that you can skip to running these commands at any point in the tutorial to produce your clean cube):
+Now we need to select only the real emisison.  This is a time-consuming task and can require the use of different tools depending on the CASA version. For that reason, we will skip it in the tutorial, and the instructor provides a manually edited mask. You can find a description of how this mask was created, in addition to brief information on other approaches on the separate page [Interactive masking](https://github.com/eakadams/ihow-hi/wiki/Interactive-mask-editing).
+
+
+
+##Final clean cube
+First, make sure you have retrieved the cleanmask from the [tutorial data](https://drive.google.com/drive/folders/1fRpLXBZkexacbAjyFys6Kkz-WzVI1qps?usp=sharing). This mask was saved as a tar file to avoid inconsistencies with the ordering of Stokes and frequency axes when exporting and reimporting fits images compared to CASA image structure. Thus we first to need untar it, then we can use the image as our input mask when cleaning.
+
+Outside of CASA, untar the file:
 ```
+tar -xvf sexb_mask.image.tar
+
+Back within CASA, clean the image, using this mask.
 ```
-
-Now open up a tool to interactively select regions of real emission. We will do this by specifying our clipped mask to tclean but specifying `interactive=True` so that we can edit the mask (erasing noise components) before running the clean.
+tclean(vis='sexb.ms.contsub',imsize=300,cell='10arcsec',specmode='cube',restfreq='1420.405752MHz',imagename='sexb_cube',
+weighting='briggs',robust=0.2,niter=100000,outframe='bary',spw='0:80~155',threshold='3.0mJy',mask='sexb_mask.image')
 ```
-tclean(vis='sexb.ms.contsub',imsize=300,cell='10arcsec',specmode='cube',restfreq='1420.405752MHz',imagename='clean',
-weighting='briggs',robust=0.2,niter=100000,outframe='bary',spw='0:80~155',threshold='3.0mJy',mask='tmp_mask4.im',interactive=True)
-```
-This launches a viewer where we can interact with the mask because we specified `interactive=True`:
-![Interactive clean view](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/interactive_clean_view.jpg)
-
-You will want to select regions using the right mouse button to erase from the clean mask. For the noise channels, you can draw a box that is the whole region. These boxes are initially green and then activated by double-clicking inside. Make sure to select `Erase` as the option for the action. We have to page through channel by channel and do something for each channel. This is tedious and one motivation for having imaged just a subset of channels, with only a few for noise around source. You can change the display parameters to make things easier (e.g., change contour colors or image display). Note that the displayed image is the dirty image, with no cleaning.
-An example of how you will select emission to erase:
-![Erase example](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/interactive_erase.jpg)
-
-Once you hit channels with emission (starting in 7) be careful as you now want to erase the noise peaks but not the main mask that contains the source. You can page back and forth in channels to check for spectrally contiguous emission before deciding to remove something.
-An example of a channel where only some mask areas should be erased:
-![Source plus noise peaks](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/interactive_clean_emission.jpg)
-
-The last channel with emission is 147; then evertyhing needs to be erased after that.
-
-Once you have paged through all the channels, play through a couple of times to make sure you have erased all parts of the mask that you should and that only real emission parts are left (but note that an uncleaned full-res image is dispalyed, so the mask and image don't always match up)
-
-Once you're happy, press the blue arrow to continue the cleaning uninterrupted, using the mask you have created/edited.
 
 ## Write data products to fits
 It is useful to write out our key data products to fits files, the "flexible image transport system", which is standard image format used in astronomy and thus allows the data to be used in other programs. The saved fits files are also available as part of the tutorial data and thus can be used to progress:
 ```
-exportfits(imagename='clean.image',fitsimage='sexb_cube.fits',velocity=True,optical=True)
+exportfits(imagename='sexb_cube.image',fitsimage='sexb_cube.fits',velocity=True)
 ```
-Note that I generally write a cube out using velocity, as that is more physical and make analysis easier. I also tend to optical velocity, as that enables the best comparison to multiwavelength data, but that if you have high velocity resolution or large bandwidths, the non-linearity in the conversion from frequency to optical velocity is important.
+Note that I generally write a cube out using velocity, as that is more physical and make analysis easier. I also tend to optical velocity (`optical=True`), as that enables the best comparison to multiwavelength data. But the radio frame is natural and keeps equal channel spacing -   if you have high velocity resolution or large bandwidths, the non-linearity in the conversion from frequency to optical velocity is important. 
 
-```
-exportfits(imagename='clean.mask',fitsimage='clean_mask.fits')
-```
-In this case, writing out the cleanmask, I left it in frequency as I mostly creating this mask as a record so that I can use it again in CASA or the tutorial, without having to redo the interactive masking.
 
-## What I would like
-
-This is what I wanted to do above but didn't work
+## Clean up
+In order to manage dataspace, especially when working with large datasets, it can be very important to clean up all our intermediate files. Before cleaning up, it's always good to verify what you are going to clean up:
 ```
-im.open()
-#Ignore the error message - doesn't matter.
-im.drawmask(image='tmp_mask5.im',mask='selected_mask5.im')
-#select emission and then exit by clicking blue arrow
-#Do this after done
-im.done()
+ ls clean?.*
+```
+We can see all the temporary clean cubes we made - go ahead and delete them.
+```
+ rm -rf clean?.*
 ```
 
-Combine the two masks
+There are also are smoothed images and dirty cube that we don't need anymore either:
 ```
-immath(imagename=['tmp_mask5.im','selected_mask5.im'],mode='evalexpr',expr='iif(IM0>0.5 && IM1>0.5,1,0)',outfile='final_clean_mask.im')
+ls smooth_clean?.image 
+ls dirty*
 ```
 
-## Notes
-
-Note that it would be possible to combine some of these clips, or smooth the data earlier in making the mask. But the idea is also to step through the process and understand what is happening as the clean mask is built. It is of course possible to be more efficient with this, and using something like SoFiA that links a mask / deals with the noise for you is also an excellent approach.
-
-CASA also now offers functionality within `tclean` for smartly creating masks. You can also explore that.
+```
+rm -rf smooth_clean?.image 
+rm -rf dirty* 
+```
