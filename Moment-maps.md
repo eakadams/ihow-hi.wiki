@@ -71,3 +71,6 @@ exportfits(imagename='mom1_nhimask.im',fitsimage='sexb_mom1.fits',velocity=True,
 exportfits(imagename='mom2_nhimask.im',fitsimage='sexb_mom2.fits',velocity=True,optical=True,dropdeg=True)
 ```
 Note that specifying `dropdeg=True` is very helpful as it makes sure you have a 2D image rather than 3- or 4-D, even though the Stokes and frequency axes are empty, which can cause problems when using tools designed around 2D optical images (e.g., astropy). In this case, we also specify `optical=True` since we don't have a velocity axis anymore and want to generally try and ensure the best comparison to multi-wavelength, which is generally optical/wavelength-based.
+
+## Explore overlays
+If you have time, you can go further by exploring how to overlay HI contours on an optical image. There is a small notebook for doing this in [the notebook directory of this repository](https://github.com/eakadams/ihow-hi/blob/main/notebooks/Sextans%20B%20overlay.ipynb).
