@@ -124,6 +124,25 @@ exportfits(imagename='sexb_cube.image',fitsimage='sexb_cube.fits',velocity=True)
 ```
 Note that I generally write a cube out using velocity, as that is more physical and make analysis easier. I also tend to optical velocity (`optical=True`), as that enables the best comparison to multiwavelength data. But the radio frame is natural and keeps equal channel spacing -   if you have high velocity resolution or large bandwidths, the non-linearity in the conversion from frequency to optical velocity is important. 
 
+## Make a common resolution cube
+Something you may notice is that your data cube does not have a single beam, but rather a beam that varies (very slightly) from channel to channel. CASA handles this internally without a problem, but depending on the analysis you will later do, you may also want a common beam across you cube. This is something that we could have (probably) set in `tclean`, to require a common beam. But sometimes you don't want to force the common beam at that stage. Instead, you can smooth the cube after cleaning to a common beam. Looking at imhead of our image cube, we see:
+```
+2023-09-05 12:04:43 INFO ImageMetaData	Restoring Beams 
+2023-09-05 12:04:43 INFO ImageMetaData	Pol   Type Chan         Freq     Vel
+2023-09-05 12:04:43 INFO ImageMetaData	  I    Max    0 1.418767e+09  345.83   45.8585 arcsec x   42.9986 arcsec pa= -7.5535 deg
+2023-09-05 12:04:43 INFO ImageMetaData	  I    Min   10 1.418828e+09  332.95   45.8451 arcsec x   42.9504 arcsec pa= -7.2480 deg
+2023-09-05 12:04:43 INFO ImageMetaData	  I Median   38 1.418999e+09  296.88   45.8597 arcsec x   42.9675 arcsec pa= -7.7054 deg
+```
+We need to go slightly larger than the larger beam in order for the convolution to work. Thus, we will take 49"x47". We can also go smaller, e.g., 46"x43", but we will receive errors about the kernel for convolution being smaller than the beamsize. Generally, you can ignore these, but you can also follow the advice and use a larger convolution kernel (go to a worse angular resolution) or regrid to a smaller pixel size.
+
+```
+imsmooth(imagename='sexb_cube.image',kernel='gauss',targetres=True,major='49arcsec',minor='47arcsec',pa='0deg',outfile='sexb_commonres_cube.image')
+```
+
+And we will write this one out also:
+```
+exportfits(imagename='sexb_commonres_cube.image',fitsimage='sexb_commonres_cube.fits',velocity=True)
+```
 
 ## Clean up
 In order to manage dataspace, especially when working with large datasets, it can be very important to clean up all our intermediate files. Before cleaning up, it's always good to verify what you are going to clean up:
