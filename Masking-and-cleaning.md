@@ -103,7 +103,7 @@ Now we need to select only the real emisison.  This is a time-consuming task and
 
 
 
-##Final clean cube
+## Final clean cube
 First, make sure you have retrieved the cleanmask from the [tutorial data](https://drive.google.com/drive/folders/1fRpLXBZkexacbAjyFys6Kkz-WzVI1qps?usp=sharing). This mask was saved as a tar file to avoid inconsistencies with the ordering of Stokes and frequency axes when exporting and reimporting fits images compared to CASA image structure. Thus we first to need untar it, then we can use the image as our input mask when cleaning.
 
 Outside of CASA, untar the file:
