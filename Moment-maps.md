@@ -91,9 +91,9 @@ exportfits(imagename='mom2_nhimask.im',fitsimage='sexb_mom2.fits',velocity=True,
 ```
 Note that specifying `dropdeg=True` is very helpful as it makes sure you have a 2D image rather than 3- or 4-D, even though the Stokes and frequency axes are empty, which can cause problems when using tools designed around 2D optical images (e.g., astropy). In this case, we also specify `optical=True` since we don't have a velocity axis anymore and want to generally try and ensure the best comparison to multi-wavelength, which is generally optical/wavelength-based.
 
-## Get the flux density and calculate the HI mass
+## Get the HI line flux and calculate the HI mass
 
-You can use `imstat` on the masked, primary-beam corrected moment zero map to calculate the total flux (within the clean mask)
+You can use `imstat` on the masked, primary-beam corrected moment zero map to calculate the total line flux (within the clean mask)
 ```
 imstat(imagename='mom0_cleanmask_pbcorr.im') 
 ```
@@ -103,11 +103,11 @@ The output you should see is something like:
 2023-09-07 11:01:36 INFO imstat	         -- flux [flux]:                            79.6524 Jy.km/s
 ```
 
-You can then check the [VLA ANGST paper](https://ui.adsabs.harvard.edu/abs/2012AJ....144..123O/abstract) to see how your flux compares to theirs. Is it the same? How different is it? Can you think of reasons why they might be different?
+You can then check the [VLA ANGST paper](https://ui.adsabs.harvard.edu/abs/2012AJ....144..123O/abstract) to see how your line flux compares to theirs. Is it the same? How different is it? Can you think of reasons why they might be different?
 
-Their value is 91.0 Jy km/s, while the reported single-dish is 72.9 Jy km/s. Thus, we are ~12% lower in flux. Remember that ~10% is commonly taken as the level of flux accuracy with the VLA, so we are formally consistent. In addition, masking adds an additional level of uncertainty as how you select the mask can impact the final flux. You could experiment with using a different mask, for example, to see how that changes the flux you recover. 
+Their value is 91.0 Jy km/s, while the reported single-dish is 72.9 Jy km/s. Thus, we are ~12% lower in line flux. Remember that ~10% is commonly taken as the level of flux accuracy with the VLA, so we are formally consistent. In addition, masking adds an additional level of uncertainty as how you select the mask can impact the final line flux. You could experiment with using a different mask, for example, to see how that changes the line flux you recover. 
 
-With an HI flux and a distance, you can always directly compute an HI mass (assuming the emission is optically thin, which is generally true). This is much more accurate than stellar masses, for example, where the assumptions and models of the stellar population need to be used. The formula for calculating the HI mass is:
+With an HI line flux and a distance, you can always directly compute an HI mass (assuming the emission is optically thin, which is generally true). This is much more accurate than stellar masses, for example, where the assumptions and models of the stellar population need to be used. The formula for calculating the HI mass is:
 ```
 M_HI (Msun) = 2.365e5 * D(Mpc)^2 * S (Jy km/s)
 ```
