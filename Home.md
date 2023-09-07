@@ -6,7 +6,7 @@ We will use CASA for this, and the [CASA VLA Guides](https://casaguides.nrao.edu
 
 While this tutorial focuses on VLA HI data, MeerKAT follows the same principle, but with more baselines, and hence much larger datasizes.
 
-The first steps of data retrieval, flagging and calibration are skipped during the HI portion of the workshop as they were covered earlier:
+The first steps of data retrieval, flagging and calibration are skipped during the HI portion of the workshop as they were covered earlier. You are welcome to also do these steps; you can start with "Load data into CASA" in the "Get the data" tutorial if you download the raw data from the tutorial google drive:
 * [Get the data](https://github.com/eakadams/ihow-hi/wiki/Get-the-data)
 * [Data inspection and flagging](https://github.com/eakadams/ihow-hi/wiki/Initial-data-inspection-and-flagging)
 * [Cross calibration](https://github.com/eakadams/ihow-hi/wiki/Cross%E2%80%90calibration)
