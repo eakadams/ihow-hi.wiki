@@ -43,6 +43,10 @@ immath(imagename='mom0_cleanmask.im',mode='evalexpr',expr='IM0*606*1.823e21/(45.
 The image below shows the NHI map with contours overlaid at [1, 2, 4, 8, 12]x10^20 atoms cm^-2:
 ![Column density map](https://github.com/eakadams/ihow-hi/blob/main/tutorial_images/nhi.jpg)
 
+### Primary beam correction
+
+Note that our telescope does not have the same sensitivity across the full field of view; the primary beam pattern of the individual dishes impacts our measured response. Thus, we need to corret for this before deriving information such as fluxes from out data when our sources are extended. This can be done in the `tclean` task itself, but it also changes the noise profile of the cube, as noise is elevated further from the center of the image. Thus, I often prefer to manually run the primary beam correction at the stage I am ready for it, which is for moment-zero maps. CASA provides a task for this, but note that it can also be done yourself in simple cases - the primary beam correction is simply dividing your image by the primary beam response.
+
 ## Moment 1 and 2 maps
 After the total intensity map, the moment one and moment two maps are then the most useful. The moment one map is the intensity weighted by the velocity, and thus represents the velocity field of the galaxy (e.g., shows the recessional velocity for each pixel). The second moment map is weighted by the velocity squared and represents the dispersion of the gas, if there is a single spectral component. (If there are two or more spectral components, than the second moment is impacted by this.) These moments are made analagously to the first moment, simply specifying a different order. However, these moments are much more sensitive to noise and thus it is advisable to clip them at a higher level. A good practice is to use the moment zero map as a mask - pick a threshold/significance level of that moment zero map and use it to the mask the higher order moments. In this case, we will use 1.8x10^20, which is ~4-sigma (based on noise in the unmasked moment zero map - an advantage of that map).
 
