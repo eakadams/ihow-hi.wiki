@@ -1,4 +1,4 @@
-This page goes through the cross-calibration of the dataset. You should start with the [Get the data](https://github.com/eakadams/ihow-hi/wiki/Get-the-data). You don't have to get the data from the archive, but can download the dataset from the google drive that contains the data for this tutorial. You can then start with the "Load data into CASA" step.
+This page goes through the cross-calibration of the dataset. 
 
 ## Set up model for flux calibrator
 
