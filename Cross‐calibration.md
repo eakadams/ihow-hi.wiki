@@ -1,11 +1,14 @@
-This page goes through the cross-calibration of the dataset. 
+This page goes through the cross-calibration of the dataset. You should start with the [Get the data](https://github.com/eakadams/ihow-hi/wiki/Get-the-data). You don't have to get the data from the archive, but can download the dataset from the google drive that contains the data for this tutorial. You can then start with the "Load data into CASA" step.
 
 ## Set up model for flux calibrator
 
-The primary calibrator is 1331+305, or 3C286
-Set the model:
-```CASA <44>: setjy(vis='ao215_54681.ms',field='0',model='3C286_L.im')                                                       
-Out[44]: 
+The primary calibrator is 1331+305, or 3C286. Find the models by running `setjy` with `listmodels=True`. Once you have identified the right model, set it. Make sure to specify the field that is of the primary (bandpass and flux) calibrator.
+```
+setjy(vis='ao215_54681.ms',field='0',model='3C286_L.im')                                                       
+```
+
+You should see output with something like:
+``` 
 {'0': {'0': {'fluxd': array([14.98683834,  0.        ,  0.        ,  0.        ])},
   'fieldName': '1331+305'},
  'format': "{field Id: {spw Id: {fluxd: [I,Q,U,V] in Jy}, 'fieldName':field name }}"}
