@@ -1,4 +1,4 @@
-This page goes through the cross-calibration of the dataset. 
+This page goes through the cross-calibration of the dataset. You may start with this step of the tutorial by downloading the data manually flagged by the instructor in the [google drive](https://drive.google.com/drive/folders/1fRpLXBZkexacbAjyFys6Kkz-WzVI1qps?usp=drive_link) `ao215_54681.ms.tar`. You will need to untar this file.
 
 ## Set up model for flux calibrator
 
